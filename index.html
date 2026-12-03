@@ -3,48 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Daily Reminder System</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <h1>Daily Reminder System</h1>
-        <p>Organize your day, one reminder at a time.</p>
+        <div>
+            <h1>Daily Reminder System</h1>
+            <p>Organize your day, one reminder at a time.</p>
+        </div>
+
+        <div class="user-bar">
+            <span id="welcomeUser"></span>
+            <button type="button" id="logoutBtn">Logout</button>
+        </div>
     </header>
 
     <main>
         <section id="dashboard">
             <h2>My Dashboard</h2>
-            <p>Total Reminders: <span id="totalCount">0</span></p>
-            <p>Pending: <span id="pendingCount">0</span></p>
-            <p>Completed: <span id="completedCount">0</span></p>
+            <div class="stats">
+                <p>Total Reminders: <strong id="totalCount">0</strong></p>
+                <p>Pending: <strong id="pendingCount">0</strong></p>
+                <p>Completed: <strong id="completedCount">0</strong></p>
+            </div>
         </section>
 
         <section id="reminder-section">
             <h2>Add New Reminder</h2>
 
             <form id="reminderForm">
-                <input
-                    type="text"
-                    id="title"
-                    placeholder="Enter reminder title"
-                    required
-                >
+                <input type="text" id="title"
+                    placeholder="Enter reminder title" required>
 
-                <input
-                    type="date"
-                    id="date"
-                    required
-                >
-
-                <input
-                    type="time"
-                    id="time"
-                    required
-                >
+                <input type="date" id="date" required>
+                <input type="time" id="time" required>
 
                 <select id="category">
                     <option value="Study">Study</option>
@@ -63,6 +57,7 @@
         </section>
     </main>
 
+    <script src="auth.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

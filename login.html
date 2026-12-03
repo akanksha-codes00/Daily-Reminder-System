@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Daily Reminder System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-card">
+        <h1>Welcome Back!</h1>
+        <p>Login to manage your daily reminders.</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail"
+                placeholder="Enter your email" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+        <p class="auth-link">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        if (getCurrentUser()) {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            const users = getUsers();
+            const user = users.find(u =>
+                u.email === email && u.password === password
+            );
+
+            if (user) {
+                localStorage.setItem("drs_current_user", JSON.stringify({
+                    name: user.name,
+                    email: user.email
+                }));
+
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("loginMessage").textContent =
+                    "Invalid email or password!";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -12,7 +12,10 @@ body {
 }
 
 header {
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
     padding: 30px;
     background: #7257d5;
     color: white;
@@ -22,6 +25,13 @@ header {
 
 header h1 {
     margin-bottom: 10px;
+}
+
+.user-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 main {
@@ -34,10 +44,17 @@ section {
     padding: 25px;
     margin-bottom: 20px;
     border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(50, 30, 100, 0.05);
 }
 
 h2 {
     margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 form {
@@ -46,6 +63,7 @@ form {
 }
 
 input, select, button {
+    width: 100%;
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -57,8 +75,126 @@ button {
     color: white;
     border: none;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
     background: #5740b2;
+}
+
+.user-bar button {
+    width: auto;
+    background: white;
+    color: #7257d5;
+    font-weight: bold;
+}
+
+.reminder-card {
+    background: #f8f6ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-left: 5px solid #7257d5;
+}
+
+.reminder-card h3 {
+    margin-bottom: 10px;
+}
+
+.reminder-card p {
+    margin-bottom: 10px;
+}
+
+.reminder-card button {
+    width: auto;
+    margin: 5px 5px 0 0;
+}
+
+.reminder-card .delete-btn {
+    background: #e45b70;
+}
+
+.empty-message {
+    color: #888;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Login and Signup */
+
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f3f0ff, #ded5ff);
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(60, 40, 120, 0.12);
+}
+
+.auth-card h1 {
+    color: #7257d5;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.auth-card form {
+    margin-top: 20px;
+}
+
+.auth-card input:focus {
+    outline: 2px solid #a99aee;
+    border-color: #7257d5;
+}
+
+.auth-link {
+    margin-top: 22px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: #7257d5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.message {
+    color: #d14b61;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
 }
