@@ -198,3 +198,119 @@ button:hover {
         padding: 25px;
     }
 }
+/* Advanced Features */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: #f3f0ff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 28px;
+    color: #7257d5;
+    margin-top: 10px;
+}
+
+form textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    min-height: 80px;
+    resize: vertical;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.reminder-card .priority {
+    font-weight: bold;
+    color: #7257d5;
+}
+
+#cancelEdit {
+    background: #777;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #7257d5;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Dark Mode */
+
+body.dark-mode {
+    background: #171525;
+    color: #f5f2ff;
+}
+
+body.dark-mode header,
+body.dark-mode section {
+    background: #252239;
+    color: white;
+}
+
+body.dark-mode .reminder-card,
+body.dark-mode .stat-card {
+    background: #332e4d;
+    color: white;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #332e4d;
+    color: white;
+    border-color: #554b78;
+}
+
+body.dark-mode .reminder-card p {
+    color: #ddd;
+}
+
+@media(max-width: 700px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .user-bar {
+        justify-content: center;
+    }
+}

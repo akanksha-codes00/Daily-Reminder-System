@@ -6,58 +6,159 @@
     <title>Daily Reminder System</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <div>
-            <h1>Daily Reminder System</h1>
-            <p>Organize your day, one reminder at a time.</p>
-        </div>
+<header>
+    <div>
+        <h1>✨ Daily Reminder System</h1>
+        <p>Organize your day, one reminder at a time.</p>
+    </div>
 
-        <div class="user-bar">
-            <span id="welcomeUser"></span>
-            <button type="button" id="logoutBtn">Logout</button>
-        </div>
-    </header>
+    <div class="user-bar">
+        <span id="welcomeUser"></span>
+        <button type="button" id="themeBtn">🌙 Dark Mode</button>
+        <button type="button" id="logoutBtn">Logout</button>
+    </div>
+</header>
 
-    <main>
-        <section id="dashboard">
-            <h2>My Dashboard</h2>
-            <div class="stats">
-                <p>Total Reminders: <strong id="totalCount">0</strong></p>
-                <p>Pending: <strong id="pendingCount">0</strong></p>
-                <p>Completed: <strong id="completedCount">0</strong></p>
+<main>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard">
+        <h2>📊 My Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <p>Total Reminders</p>
+                <strong id="totalCount">0</strong>
             </div>
-        </section>
 
-        <section id="reminder-section">
-            <h2>Add New Reminder</h2>
+            <div class="stat-card">
+                <p>Pending</p>
+                <strong id="pendingCount">0</strong>
+            </div>
 
-            <form id="reminderForm">
-                <input type="text" id="title"
-                    placeholder="Enter reminder title" required>
+            <div class="stat-card">
+                <p>Completed</p>
+                <strong id="completedCount">0</strong>
+            </div>
 
-                <input type="date" id="date" required>
-                <input type="time" id="time" required>
+            <div class="stat-card">
+                <p>Overdue</p>
+                <strong id="overdueCount">0</strong>
+            </div>
 
-                <select id="category">
-                    <option value="Study">Study</option>
-                    <option value="Personal">Personal</option>
-                    <option value="Work">Work</option>
-                    <option value="Other">Other</option>
-                </select>
+        </div>
+    </section>
 
-                <button type="submit">Add Reminder</button>
-            </form>
-        </section>
 
-        <section id="reminder-list">
-            <h2>My Reminders</h2>
-            <div id="remindersContainer"></div>
-        </section>
-    </main>
+    <!-- ADD REMINDER -->
 
-    <script src="auth.js"></script>
-    <script src="script.js"></script>
+    <section id="reminder-section">
+
+        <h2 id="formHeading">➕ Add New Reminder</h2>
+
+        <form id="reminderForm">
+
+            <input type="text"
+                id="title"
+                placeholder="Enter reminder title"
+                required>
+
+            <input type="date" id="date" required>
+
+            <input type="time" id="time" required>
+
+            <select id="category">
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select id="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <textarea
+                id="description"
+                placeholder="Write reminder description...">
+            </textarea>
+
+            <button type="submit" id="submitBtn">
+                Add Reminder
+            </button>
+
+            <button type="button" id="cancelEdit" hidden>
+                Cancel Edit
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <section id="filter-section">
+
+        <h2>🔍 Search & Filter</h2>
+
+        <div class="filters">
+
+            <input type="search"
+                id="searchInput"
+                placeholder="Search reminders...">
+
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="date" id="dateFilter">
+
+        </div>
+
+    </section>
+
+
+    <!-- REMINDER LIST -->
+
+    <section id="reminder-list">
+
+        <h2>📋 My Reminders</h2>
+
+        <div id="remindersContainer"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Made with ❤️ | Daily Reminder System</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+
 </body>
 </html>
