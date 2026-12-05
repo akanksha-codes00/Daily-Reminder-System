@@ -25,12 +25,10 @@
 <main>
 
     <!-- DASHBOARD -->
-
     <section id="dashboard">
         <h2>📊 My Dashboard</h2>
 
         <div class="stats">
-
             <div class="stat-card">
                 <p>Total Reminders</p>
                 <strong id="totalCount">0</strong>
@@ -50,23 +48,25 @@
                 <p>Overdue</p>
                 <strong id="overdueCount">0</strong>
             </div>
+        </div>
 
+        <div class="progress-area">
+            <h3>📈 Productivity Progress</h3>
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText">0% Completed</p>
         </div>
     </section>
 
-
     <!-- ADD REMINDER -->
-
     <section id="reminder-section">
-
         <h2 id="formHeading">➕ Add New Reminder</h2>
 
         <form id="reminderForm">
 
-            <input type="text"
-                id="title"
-                placeholder="Enter reminder title"
-                required>
+            <input type="text" id="title"
+                placeholder="Enter reminder title" required>
 
             <input type="date" id="date" required>
 
@@ -80,16 +80,24 @@
                 <option value="Other">Other</option>
             </select>
 
+            <input type="text" id="customCategory"
+                placeholder="Add custom category">
+
             <select id="priority">
                 <option value="Low">Low Priority</option>
                 <option value="Medium" selected>Medium Priority</option>
                 <option value="High">High Priority</option>
             </select>
 
-            <textarea
-                id="description"
-                placeholder="Write reminder description...">
-            </textarea>
+            <select id="repeat">
+                <option value="none">No Repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+
+            <textarea id="description"
+                placeholder="Write reminder description..."></textarea>
 
             <button type="submit" id="submitBtn">
                 Add Reminder
@@ -100,20 +108,15 @@
             </button>
 
         </form>
-
     </section>
 
-
     <!-- SEARCH AND FILTER -->
-
     <section id="filter-section">
-
         <h2>🔍 Search & Filter</h2>
 
         <div class="filters">
 
-            <input type="search"
-                id="searchInput"
+            <input type="search" id="searchInput"
                 placeholder="Search reminders...">
 
             <select id="statusFilter">
@@ -134,19 +137,64 @@
 
             <input type="date" id="dateFilter">
 
-        </div>
+            <select id="sortFilter">
+                <option value="date">Sort: Date</option>
+                <option value="priority">Sort: Priority</option>
+                <option value="title">Sort: Title</option>
+            </select>
 
+        </div>
     </section>
 
+    <!-- CALENDAR -->
+    <section id="calendar-section">
+        <h2>📅 Calendar View</h2>
 
-    <!-- REMINDER LIST -->
+        <div class="calendar-controls">
+            <button type="button" id="prevMonth">◀</button>
+            <h3 id="calendarMonth"></h3>
+            <button type="button" id="nextMonth">▶</button>
+        </div>
 
+        <div id="calendar"></div>
+        <div id="calendarReminders"></div>
+    </section>
+
+    <!-- REMINDERS -->
     <section id="reminder-list">
-
         <h2>📋 My Reminders</h2>
 
-        <div id="remindersContainer"></div>
+        <button type="button" id="notifyBtn">
+            🔔 Enable Notifications
+        </button>
 
+        <button type="button" id="exportBtn">
+            📥 Export CSV
+        </button>
+
+        <div id="remindersContainer"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics-section">
+        <h2>📊 Productivity Analytics</h2>
+
+        <div class="analytics-grid">
+            <div class="stat-card">
+                <p>Completion Rate</p>
+                <strong id="completionRate">0%</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>High Priority</p>
+                <strong id="highPriorityCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Today's Tasks</p>
+                <strong id="todayCount">0</strong>
+            </div>
+        </div>
     </section>
 
 </main>

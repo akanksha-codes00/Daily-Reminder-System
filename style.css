@@ -35,7 +35,7 @@ header h1 {
 }
 
 main {
-    max-width: 900px;
+    max-width: 1000px;
     margin: auto;
 }
 
@@ -51,10 +51,24 @@ h2 {
     margin-bottom: 20px;
 }
 
-.stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 25px;
+.stats,
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: #f3f0ff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 28px;
+    color: #7257d5;
+    margin-top: 10px;
 }
 
 form {
@@ -62,7 +76,7 @@ form {
     gap: 15px;
 }
 
-input, select, button {
+input, select, textarea, button {
     width: 100%;
     padding: 12px;
     border: 1px solid #ddd;
@@ -114,133 +128,92 @@ button:hover {
     background: #e45b70;
 }
 
-.empty-message {
-    color: #888;
-    text-align: center;
-    padding: 20px;
+.reminder-card .snooze-btn {
+    background: #e09b36;
 }
 
-/* Login and Signup */
-
-.auth-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #f3f0ff, #ded5ff);
+.reminder-card .priority-high {
+    color: #e45b70;
 }
 
-.auth-card {
-    background: white;
-    width: 100%;
-    max-width: 420px;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(60, 40, 120, 0.12);
-}
-
-.auth-card h1 {
-    color: #7257d5;
-    text-align: center;
-    margin-bottom: 10px;
-}
-
-.auth-card > p {
-    text-align: center;
-    color: #777;
-    margin-bottom: 25px;
-}
-
-.auth-card form {
-    margin-top: 20px;
-}
-
-.auth-card input:focus {
-    outline: 2px solid #a99aee;
-    border-color: #7257d5;
-}
-
-.auth-link {
-    margin-top: 22px;
-    font-size: 14px;
-    text-align: center;
-}
-
-.auth-link a {
-    color: #7257d5;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.message {
-    color: #d14b61;
-    font-size: 14px;
-    margin-top: 15px;
-    text-align: center;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
-
-    header {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .stats {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .auth-card {
-        padding: 25px;
-    }
-}
-/* Advanced Features */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.stat-card {
-    background: #f3f0ff;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.stat-card strong {
-    display: block;
-    font-size: 28px;
-    color: #7257d5;
-    margin-top: 10px;
-}
-
-form textarea {
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    min-height: 80px;
-    resize: vertical;
+.reminder-card .priority-low {
+    color: #279b72;
 }
 
 .filters {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-bottom: 20px;
 }
 
-.reminder-card .priority {
+form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.progress-area {
+    margin-top: 25px;
+}
+
+.progress-track {
+    height: 15px;
+    background: #e6e0f7;
+    border-radius: 20px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #7257d5;
+    transition: width 0.4s;
+}
+
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.calendar-controls button {
+    width: 55px;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+}
+
+.calendar-day {
+    background: #f3f0ff;
+    padding: 12px 4px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 45px;
+}
+
+.calendar-day.has-reminder {
+    background: #d9d0ff;
     font-weight: bold;
-    color: #7257d5;
 }
 
-#cancelEdit {
-    background: #777;
+.calendar-day.selected {
+    outline: 2px solid #7257d5;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+#calendarReminders {
+    margin-top: 15px;
 }
 
 .toast {
@@ -254,10 +227,15 @@ form textarea {
     opacity: 0;
     pointer-events: none;
     transition: 0.3s;
+    z-index: 10;
 }
 
 .toast.show {
     opacity: 1;
+}
+
+#cancelEdit {
+    background: #777;
 }
 
 [hidden] {
@@ -278,7 +256,8 @@ body.dark-mode section {
 }
 
 body.dark-mode .reminder-card,
-body.dark-mode .stat-card {
+body.dark-mode .stat-card,
+body.dark-mode .calendar-day {
     background: #332e4d;
     color: white;
 }
@@ -295,14 +274,13 @@ body.dark-mode .reminder-card p {
     color: #ddd;
 }
 
+body.dark-mode .progress-track {
+    background: #49415f;
+}
+
 @media(max-width: 700px) {
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .filters {
-        grid-template-columns: 1fr;
+    body {
+        padding: 12px;
     }
 
     header {
@@ -312,5 +290,27 @@ body.dark-mode .reminder-card p {
 
     .user-bar {
         justify-content: center;
+    }
+
+    .stats,
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .calendar-day {
+        padding: 9px 2px;
+        font-size: 13px;
+    }
+
+    .reminder-card button {
+        width: 100%;
     }
 }
