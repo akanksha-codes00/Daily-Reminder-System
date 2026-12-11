@@ -26,8 +26,8 @@ body.auth-body {
             rgba(40, 20, 75, 0.12),
             rgba(75, 35, 110, 0.15)
         ),
-         url("login-bg.png.jpeg");
-
+         
+         url(login-bg.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
